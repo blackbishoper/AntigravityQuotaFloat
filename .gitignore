@@ -1,0 +1,15 @@
+# Personal account data, OAuth profiles, and runtime state (NEVER COMMIT)
+accounts_cache.json
+config.json
+profiles/
+
+# Compiled binaries and build artifacts (distributed via GitHub Releases)
+*.exe
+*.dll
+*.pdb
+*.user
+*.log
+
+# Release staging and archives
+dist/
+*.zip
