@@ -200,7 +200,42 @@ namespace AntigravityQuotaFloat
             { "btn_ok", new[] { "确定", "確定", "확인", "OK" } },
             { "toast_hex_bad", new[] { "色号格式无效，请填写如 #34D399。", "カラーコードが無効です（例: #34D399）。", "색상 코드 형식이 잘못되었습니다 (예: #34D399).", "Invalid hex color. Use format like #34D399." } },
             { "week_pct", new[] { "周:{0:0}%", "週:{0:0}%", "주:{0:0}%", "Wk:{0:0}%" } },
-            { "no_power", new[] { "无POWER", "POWER不足", "POWER 부족", "NO POWER" } },
+            { "week_only", new[] { "仅周额度", "週間枠のみ", "주간 한도만", "Weekly Only" } },
+            { "week_depleted_cd", new[] { "⏳ 周额度已用完 · {0}可用", "⏳ 週枠上限 · {0}利用可", "⏳ 주간 한도 소진 · {0} 사용 가능", "⏳ Weekly depleted · ready {0}" } },
+            { "week_reset_cd", new[] { "周额度 · {0}重置", "週リセット · {0}", "주간 초기화 · {0}", "Weekly resets {0}" } },
+            { "week_reset_tip", new[] { "周额度恢复时间：{0}", "週間クォータ回復時刻：{0}", "주간 할당량 초기화 시각: {0}", "Weekly quota resets at {0}" } },
+            { "stage_kof_0", new[] { "MAX", "MAX", "MAX", "MAX" } },
+            { "stage_kof_1", new[] { "爆气", "爆気", "폭기", "SURGE" } },
+            { "stage_kof_2", new[] { "超必杀", "超必殺", "초필살", "SUPER" } },
+            { "stage_kof_3", new[] { "有气", "気力有", "기력有", "READY" } },
+            { "stage_kof_4", new[] { "半气", "半減", "절반", "HALF" } },
+            { "stage_kof_5", new[] { "残血", "瀕死", "빈사", "LOW" } },
+            { "stage_kof_6", new[] { "无POWER", "POWER不足", "POWER 부족", "NO POWER" } },
+            { "stage_kof_7", new[] { "K.O.", "K.O.", "K.O.", "K.O." } },
+            { "stage_shimmer_0", new[] { "MAX", "MAX", "MAX", "MAX" } },
+            { "stage_shimmer_1", new[] { "极光", "極光", "오로라", "AURORA" } },
+            { "stage_shimmer_2", new[] { "耀斑", "フレア", "플레어", "FLARE" } },
+            { "stage_shimmer_3", new[] { "流光", "流光", "유광", "GLOW" } },
+            { "stage_shimmer_4", new[] { "微芒", "微光", "미광", "FAINT" } },
+            { "stage_shimmer_5", new[] { "余晖", "残光", "여광", "DUSK" } },
+            { "stage_shimmer_6", new[] { "将熄", "消えかけ", "깜빡", "DIM" } },
+            { "stage_shimmer_7", new[] { "黯灭", "暗転", "암전", "DARK" } },
+            { "stage_cells_0", new[] { "MAX", "MAX", "MAX", "MAX" } },
+            { "stage_cells_1", new[] { "满格", "満充電", "풀셀", "FULL" } },
+            { "stage_cells_2", new[] { "高能", "高出力", "고출력", "HIGH" } },
+            { "stage_cells_3", new[] { "稳态", "安定", "안정", "SYNC" } },
+            { "stage_cells_4", new[] { "半格", "半分", "절반", "HALF" } },
+            { "stage_cells_5", new[] { "低电", "低電力", "저전력", "LOW" } },
+            { "stage_cells_6", new[] { "告警", "警告", "경고", "CRIT" } },
+            { "stage_cells_7", new[] { "断电", "電源断", "전원단", "DEAD" } },
+            { "stage_spark_0", new[] { "MAX", "MAX", "MAX", "MAX" } },
+            { "stage_spark_1", new[] { "超频", "OC", "오버", "OVER" } },
+            { "stage_spark_2", new[] { "烈焰", "烈火", "화염", "BLAZE" } },
+            { "stage_spark_3", new[] { "炽热", "灼熱", "작열", "HEAT" } },
+            { "stage_spark_4", new[] { "火星", "火花", "불꽃", "SPARK" } },
+            { "stage_spark_5", new[] { "余烬", "残り火", "불씨", "EMBER" } },
+            { "stage_spark_6", new[] { "冒烟", "煙", "연기", "SMOKE" } },
+            { "stage_spark_7", new[] { "熄灭", "消火", "소화", "OUT" } },
             { "footer_init", new[] { "纯本地安全读取 · 0 封号风险", "ローカル安全読取 · BANリスクなし", "로컬 안전 조회 · 차단 위험 없음", "Local Safe Read · Zero Ban Risk" } },
             { "footer_fmt", new[] { "纯本地安全读取 · 活跃 {0}/{1} · 更新 {2}", "ローカル安全読取 · 稼働 {0}/{1} · 更新 {2}", "로컬 안전 조회 · 활성 {0}/{1} · 갱신 {2}", "Local Safe Read · Live {0}/{1} · {2}" } },
             { "tray_tip_fmt", new[] { "AntigravityQuotaFloat ({0}号)\nGemini: {1:0.#}% | Claude: {2:0.#}%", "AntigravityQuotaFloat ({0}件)\nGemini: {1:0.#}% | Claude: {2:0.#}%", "AntigravityQuotaFloat ({0}계정)\nGemini: {1:0.#}% | Claude: {2:0.#}%", "AntigravityQuotaFloat ({0} accts)\nGemini: {1:0.#}% | Claude: {2:0.#}%" } },
@@ -898,6 +933,14 @@ namespace AntigravityQuotaFloat
             DateTime dt;
             if (!DateTime.TryParse(utcStr, out dt)) return "";
             return dt.ToLocalTime().ToString("HH:mm");
+        }
+
+        public static string FormatLocalDateTime(string utcStr)
+        {
+            if (string.IsNullOrWhiteSpace(utcStr)) return "";
+            DateTime dt;
+            if (!DateTime.TryParse(utcStr, out dt)) return "";
+            return dt.ToLocalTime().ToString("MM-dd HH:mm");
         }
     }
 
@@ -2464,6 +2507,12 @@ namespace AntigravityQuotaFloat
             RenderUi();
         }
 
+        private static double GetDisplayPct(QuotaPoolInfo pool)
+        {
+            if (pool == null) return -1;
+            return pool.FiveHourPct >= 0 ? pool.FiveHourPct : pool.WeeklyPct;
+        }
+
         private static double ClampPct(double rawPct)
         {
             if (double.IsNaN(rawPct) || double.IsInfinity(rawPct) || rawPct <= 0) return 0.0;
@@ -2488,7 +2537,7 @@ namespace AntigravityQuotaFloat
             Color dotColor = Color.FromRgb(148, 163, 184);
             if (primary != null && liveCount > 0)
             {
-                double minPct = primary.Gemini.HasData ? primary.Gemini.FiveHourPct : 100;
+                double minPct = primary.Gemini.HasData ? GetDisplayPct(primary.Gemini) : 100;
                 Color primaryColor = GetAccountThemeColor(primary.Email, 0);
                 dotColor = GetQuotaColor(minPct, primaryColor);
             }
@@ -2505,8 +2554,8 @@ namespace AntigravityQuotaFloat
                 string tip = primary != null
                     ? L10n.T("tray_tip_fmt",
                         _accounts.Count,
-                        ClampPct(primary.Gemini.FiveHourPct),
-                        ClampPct(primary.ThirdParty.FiveHourPct))
+                        ClampPct(GetDisplayPct(primary.Gemini)),
+                        ClampPct(GetDisplayPct(primary.ThirdParty)))
                     : L10n.T("tray_tip_empty");
                 if (tip.Length > 63) tip = tip.Substring(0, 63);
                 _trayIcon.Text = tip;
@@ -2531,9 +2580,11 @@ namespace AntigravityQuotaFloat
                   .Append('|').Append(a.Gemini.FiveHourPct.ToString("0.#"))
                   .Append('|').Append(a.Gemini.WeeklyPct.ToString("0.#"))
                   .Append('|').Append(QuotaEngine.FormatResetCountdown(a.Gemini.FiveHourResetUtc))
+                  .Append('|').Append(QuotaEngine.FormatResetCountdown(a.Gemini.WeeklyResetUtc))
                   .Append('|').Append(a.ThirdParty.FiveHourPct.ToString("0.#"))
                   .Append('|').Append(a.ThirdParty.WeeklyPct.ToString("0.#"))
-                  .Append('|').Append(QuotaEngine.FormatResetCountdown(a.ThirdParty.FiveHourResetUtc));
+                  .Append('|').Append(QuotaEngine.FormatResetCountdown(a.ThirdParty.FiveHourResetUtc))
+                  .Append('|').Append(QuotaEngine.FormatResetCountdown(a.ThirdParty.WeeklyResetUtc));
             }
             return sb.ToString();
         }
@@ -3023,9 +3074,13 @@ namespace AntigravityQuotaFloat
             top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
+            bool isWeeklyOnly = pool.FiveHourPct < 0 && pool.WeeklyPct >= 0;
+            double displayPct = GetDisplayPct(pool);
             string resetTxt = QuotaEngine.FormatResetCountdown(pool.FiveHourResetUtc);
             string weekTxt = pool.WeeklyPct >= 0 ? L10n.T("week_pct", pool.WeeklyPct) : "";
-            string meta = string.Join(" · ", new[] { weekTxt, resetTxt }.Where(s => !string.IsNullOrEmpty(s)).ToArray());
+            string meta = isWeeklyOnly
+                ? L10n.T("week_only")
+                : string.Join(" · ", new[] { weekTxt, resetTxt }.Where(s => !string.IsNullOrEmpty(s)).ToArray());
 
             TextBlock leftTxt = new TextBlock
             {
@@ -3039,62 +3094,20 @@ namespace AntigravityQuotaFloat
             Grid.SetColumn(leftTxt, 0);
             top.Children.Add(leftTxt);
 
-            double pct = pool.FiveHourPct >= 0 ? pool.FiveHourPct : 0;
             Color mutedGray = Color.FromRgb(100, 116, 139);
-            Color barColor = isActive ? GetQuotaColor(pool.FiveHourPct, healthyBaseColor) : mutedGray;
+            Color barColor = isActive ? GetQuotaColor(displayPct, healthyBaseColor) : mutedGray;
             string style = _config.BarEffectStyle ?? "kof";
 
             StackPanel rightPctStack = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-            if (style == "kof" && pool.FiveHourPct >= 80)
+            UIElement stageBadge = BuildPowerStageBadge(style, displayPct, isActive);
+            if (stageBadge != null)
             {
-                Border maxBadge = new Border
-                {
-                    Background = new SolidColorBrush(isActive ? Color.FromArgb(140, 202, 138, 4) : Color.FromArgb(35, 100, 116, 139)),
-                    BorderBrush = new SolidColorBrush(isActive ? Color.FromRgb(253, 224, 71) : Color.FromArgb(95, 100, 116, 139)),
-                    BorderThickness = new Thickness(1),
-                    CornerRadius = new CornerRadius(3),
-                    Padding = new Thickness(4, 0, 4, 0),
-                    Margin = new Thickness(0, 0, 5, 0),
-                    RenderTransform = new SkewTransform(-12, 0)
-                };
-                TextBlock maxTxt = new TextBlock
-                {
-                    Text = "MAX",
-                    Foreground = new SolidColorBrush(isActive ? Color.FromRgb(254, 240, 138) : Color.FromRgb(148, 163, 184)),
-                    FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
-                    FontSize = 8.5,
-                    FontWeight = FontWeights.ExtraBold
-                };
-                maxBadge.Child = maxTxt;
-                if (isActive)
-                {
-                    DoubleAnimation maxFlash = new DoubleAnimation(1.0, 0.55, TimeSpan.FromSeconds(0.45))
-                    {
-                        AutoReverse = true,
-                        RepeatBehavior = RepeatBehavior.Forever
-                    };
-                    maxBadge.BeginAnimation(UIElement.OpacityProperty, maxFlash);
-                }
-                rightPctStack.Children.Add(maxBadge);
-            }
-            else if (style == "kof" && pool.FiveHourPct >= 0 && pool.FiveHourPct < 20)
-            {
-                TextBlock lowTxt = new TextBlock
-                {
-                    Text = L10n.T("no_power"),
-                    Foreground = new SolidColorBrush(isActive ? Color.FromRgb(153, 27, 27) : mutedGray),
-                    FontFamily = L10n.GetUiFont(),
-                    FontSize = 8.5,
-                    FontWeight = FontWeights.Bold,
-                    VerticalAlignment = VerticalAlignment.Center,
-                    Margin = new Thickness(0, 0, 4, 0)
-                };
-                rightPctStack.Children.Add(lowTxt);
+                rightPctStack.Children.Add(stageBadge);
             }
 
             TextBlock pctTxt = new TextBlock
             {
-                Text = pool.FiveHourPct >= 0 ? string.Format("{0:0.#}%", pool.FiveHourPct) : "--",
+                Text = displayPct >= 0 ? string.Format("{0:0.#}%", displayPct) : "--",
                 Foreground = new SolidColorBrush(isActive ? barColor : Color.FromRgb(120, 132, 150)),
                 FontFamily = L10n.GetUiFont(),
                 FontSize = 11,
@@ -3107,22 +3120,141 @@ namespace AntigravityQuotaFloat
 
             if (style == "kof")
             {
-                row.Children.Add(BuildKofPowerProgressBar(pool.FiveHourPct, healthyBaseColor, isActive));
+                row.Children.Add(BuildKofPowerProgressBar(displayPct, healthyBaseColor, isActive));
             }
             else if (style == "cells")
             {
-                row.Children.Add(BuildCellsProgressBar(pool.FiveHourPct, barColor, isActive));
+                row.Children.Add(BuildCellsProgressBar(displayPct, barColor, isActive));
             }
             else if (style == "spark")
             {
-                row.Children.Add(BuildSparkProgressBar(pool.FiveHourPct, barColor, isActive));
+                row.Children.Add(BuildSparkProgressBar(displayPct, barColor, isActive));
             }
             else
             {
-                row.Children.Add(BuildShimmerProgressBar(pool.FiveHourPct, barColor, isActive));
+                row.Children.Add(BuildShimmerProgressBar(displayPct, barColor, isActive));
+            }
+
+            string weeklyCd = QuotaEngine.FormatResetCountdown(pool.WeeklyResetUtc);
+            if (!string.IsNullOrEmpty(weeklyCd))
+            {
+                bool isWeeklyDepleted = pool.WeeklyPct >= 0 && pool.WeeklyPct <= 0.05;
+                Color cdColor = isWeeklyDepleted
+                    ? (isActive ? Color.FromRgb(251, 191, 36) : Color.FromRgb(190, 150, 82))
+                    : (isActive ? Color.FromRgb(148, 163, 184) : Color.FromRgb(100, 116, 139));
+                string exactLocal = QuotaEngine.FormatLocalDateTime(pool.WeeklyResetUtc);
+                TextBlock weeklyCdTxt = new TextBlock
+                {
+                    Text = isWeeklyDepleted ? L10n.T("week_depleted_cd", weeklyCd) : L10n.T("week_reset_cd", weeklyCd),
+                    Foreground = new SolidColorBrush(cdColor),
+                    FontFamily = L10n.GetUiFont(),
+                    FontSize = 9.5,
+                    FontWeight = isWeeklyDepleted ? FontWeights.SemiBold : FontWeights.Normal,
+                    TextTrimming = TextTrimming.CharacterEllipsis,
+                    Margin = new Thickness(1, 2, 0, 1),
+                    ToolTip = string.IsNullOrEmpty(exactLocal) ? null : L10n.T("week_reset_tip", exactLocal)
+                };
+                row.Children.Add(weeklyCdTxt);
             }
 
             return row;
+        }
+
+        private static readonly Color[] StageBgColors = new[]
+        {
+            Color.FromArgb(140, 202, 138, 4),
+            Color.FromArgb(115, 180, 110, 10),
+            Color.FromArgb(95, 14, 116, 144),
+            Color.FromArgb(85, 17, 94, 89),
+            Color.FromArgb(95, 146, 64, 14),
+            Color.FromArgb(115, 154, 52, 18),
+            Color.FromArgb(125, 127, 29, 29),
+            Color.FromArgb(150, 69, 10, 10)
+        };
+
+        private static readonly Color[] StageBorderColors = new[]
+        {
+            Color.FromRgb(253, 224, 71),
+            Color.FromRgb(245, 185, 65),
+            Color.FromRgb(56, 189, 248),
+            Color.FromRgb(52, 211, 153),
+            Color.FromRgb(251, 146, 60),
+            Color.FromRgb(248, 113, 113),
+            Color.FromRgb(239, 68, 68),
+            Color.FromRgb(185, 28, 28)
+        };
+
+        private static readonly Color[] StageFgColors = new[]
+        {
+            Color.FromRgb(254, 240, 138),
+            Color.FromRgb(253, 224, 130),
+            Color.FromRgb(186, 230, 253),
+            Color.FromRgb(167, 243, 208),
+            Color.FromRgb(254, 215, 170),
+            Color.FromRgb(254, 202, 202),
+            Color.FromRgb(254, 202, 202),
+            Color.FromRgb(248, 113, 113)
+        };
+
+        private UIElement BuildPowerStageBadge(string style, double displayPct, bool isActive)
+        {
+            if (double.IsNaN(displayPct) || double.IsInfinity(displayPct) || displayPct < 0) return null;
+
+            string theme = (style == "kof" || style == "cells" || style == "spark") ? style : "shimmer";
+            int idx = displayPct >= 85 ? 0
+                : displayPct >= 70 ? 1
+                : displayPct >= 55 ? 2
+                : displayPct >= 40 ? 3
+                : displayPct >= 25 ? 4
+                : displayPct >= 12 ? 5
+                : displayPct > 0.05 ? 6
+                : 7;
+
+            double radius = theme == "shimmer" ? 7 : (theme == "cells" ? 1 : (theme == "spark" ? 2 : 3));
+            double skew = theme == "kof" ? -12 : (theme == "spark" ? -8 : 0);
+            bool useAsciiFont = (idx == 0) || (idx == 7 && theme == "kof");
+
+            Grid badge = new Grid
+            {
+                Margin = new Thickness(0, 0, 5, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+                UseLayoutRounding = true,
+                SnapsToDevicePixels = true
+            };
+            Border bgBorder = new Border
+            {
+                Background = new SolidColorBrush(isActive ? StageBgColors[idx] : Color.FromArgb(35, 100, 116, 139)),
+                BorderBrush = new SolidColorBrush(isActive ? StageBorderColors[idx] : Color.FromArgb(95, 100, 116, 139)),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(radius),
+                RenderTransformOrigin = new System.Windows.Point(0.5, 0.5),
+                RenderTransform = skew != 0 ? new SkewTransform(skew, 0) : null
+            };
+            TextBlock txt = new TextBlock
+            {
+                Text = L10n.T("stage_" + theme + "_" + idx),
+                Foreground = new SolidColorBrush(isActive ? StageFgColors[idx] : Color.FromRgb(148, 163, 184)),
+                FontFamily = useAsciiFont ? new System.Windows.Media.FontFamily("Segoe UI") : L10n.GetUiFont(),
+                FontSize = useAsciiFont ? 9.5 : 10.0,
+                FontWeight = useAsciiFont ? FontWeights.ExtraBold : FontWeights.SemiBold,
+                Padding = new Thickness(6, 0.5, 6, 1),
+                VerticalAlignment = VerticalAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Center
+            };
+            TextOptions.SetTextFormattingMode(txt, TextFormattingMode.Display);
+            badge.Children.Add(bgBorder);
+            badge.Children.Add(txt);
+            if (isActive && (idx == 0 || idx == 7))
+            {
+                double pulseTo = idx == 0 ? 0.55 : 0.65;
+                DoubleAnimation pulse = new DoubleAnimation(1.0, pulseTo, TimeSpan.FromSeconds(0.45))
+                {
+                    AutoReverse = true,
+                    RepeatBehavior = RepeatBehavior.Forever
+                };
+                badge.BeginAnimation(UIElement.OpacityProperty, pulse);
+            }
+            return badge;
         }
 
         private UIElement BuildKofPowerProgressBar(double rawPct, Color healthyBaseColor, bool isActive)
